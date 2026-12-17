@@ -1,0 +1,8 @@
+out/
+work/
+*.vcd
+*.wdb
+*.jou
+*.log
+.Xil/
+.DS_Store
