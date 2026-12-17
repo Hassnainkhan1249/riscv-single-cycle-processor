@@ -1,0 +1,24 @@
+// Array-sum test program, RV32I machine code for $readmemh (one 32-bit word per line)
+// Expected result: x7 (t2) = 123 (0x7B); data mem 0x00-0x10 = 25,12,48,7,31; PC parks at 0x54
+00000293  // 0x00: addi t0, zero, 0
+01900313  // 0x04: addi t1, zero, 25
+0062a023  // 0x08: sw t1, 0(t0)
+00c00313  // 0x0C: addi t1, zero, 12
+0062a223  // 0x10: sw t1, 4(t0)
+03000313  // 0x14: addi t1, zero, 48
+0062a423  // 0x18: sw t1, 8(t0)
+00700313  // 0x1C: addi t1, zero, 7
+0062a623  // 0x20: sw t1, 12(t0)
+01f00313  // 0x24: addi t1, zero, 31
+0062a823  // 0x28: sw t1, 16(t0)
+00000393  // 0x2C: addi t2, zero, 0
+00000e13  // 0x30: addi t3, zero, 0
+00500e93  // 0x34: addi t4, zero, 5
+01de0e63  // 0x38: loop: beq t3, t4, done   (to 0x54, offset +28)
+002e1f13  // 0x3C: slli t5, t3, 2
+01e28fb3  // 0x40: add t6, t0, t5
+000fa303  // 0x44: lw t1, 0(t6)
+006383b3  // 0x48: add t2, t2, t1
+001e0e13  // 0x4C: addi t3, t3, 1
+fe0004e3  // 0x50: beq zero, zero, loop (to 0x38, offset -24)
+00000063  // 0x54: beq zero, zero, done (offset 0, parks here)
